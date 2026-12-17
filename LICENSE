@@ -1,3 +1,10 @@
+Copyright 2026 michynow
+Portions derived from wordfreq, Copyright 2022 Robyn Speer
+(https://github.com/rspeer/wordfreq), licensed under the Apache License 2.0.
+
+This license covers the source code. The word-frequency data in src/data/
+(and dist/data/) is licensed under CC BY-SA 4.0; see NOTICE.md.
+
                                  Apache License
                            Version 2.0, January 2004
                         http://www.apache.org/licenses/
@@ -186,7 +193,7 @@
       same "printed page" as the copyright notice for easier
       identification within third-party archives.
 
-   Copyright [yyyy] [name of copyright owner]
+   Copyright 2026 michynow
 
    Licensed under the Apache License, Version 2.0 (the "License");
    you may not use this file except in compliance with the License.

@@ -1,0 +1,62 @@
+{
+  "name": "wordfreq-en-ts",
+  "version": "1.0.0",
+  "description": "English word frequencies from wordfreq 3.1.1, ported to TypeScript. Zero dependencies, Node and browser.",
+  "keywords": [
+    "wordfreq",
+    "word frequency",
+    "zipf",
+    "english",
+    "nlp",
+    "corpus",
+    "tokenizer"
+  ],
+  "author": "michynow (https://github.com/michynow)",
+  "license": "(Apache-2.0 AND CC-BY-SA-4.0)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/michynow/wordfreq-en-ts.git"
+  },
+  "homepage": "https://github.com/michynow/wordfreq-en-ts#readme",
+  "bugs": "https://github.com/michynow/wordfreq-en-ts/issues",
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22.12"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./small": {
+      "types": "./dist/data/small.d.ts",
+      "default": "./dist/data/small.js"
+    },
+    "./large": {
+      "types": "./dist/data/large.d.ts",
+      "default": "./dist/data/large.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "NOTICE.md"
+  ],
+  "scripts": {
+    "build": "rm -rf dist && tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --project node",
+    "test:browser": "vitest run --project browser",
+    "size": "node scripts/size.mjs",
+    "bench": "node scripts/bench.mjs",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build && npm run size"
+  },
+  "devDependencies": {
+    "@vitest/browser-playwright": "^5.1.2",
+    "playwright": "^1.66.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
