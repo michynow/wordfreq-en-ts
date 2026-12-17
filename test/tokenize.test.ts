@@ -3,25 +3,11 @@ import { casefold, lossyTokenize, tokenize } from "../src/tokenize.js";
 import fixtures from "./fixtures.json";
 
 describe("fixtures.tokens (Python wordfreq 3.1.1)", () => {
-  const rows = fixtures.tokens;
-  const misses = (set: string) =>
-    rows
-      .filter((r) => r.set === set)
-      .filter((r) => JSON.stringify([tokenize(r.text), lossyTokenize(r.text)]) !== JSON.stringify([r.tokenize, r.lossy]));
-
-  it("edge: 100% exact", () => {
-    for (const r of rows.filter((r) => r.set === "edge")) {
+  it.each(["edge", "sentences"])("%s: 100% exact", (set) => {
+    for (const r of fixtures.tokens.filter((r) => r.set === set)) {
       expect(tokenize(r.text), JSON.stringify(r.text)).toEqual(r.tokenize);
       expect(lossyTokenize(r.text), JSON.stringify(r.text)).toEqual(r.lossy);
     }
-  });
-
-  it("sentences: >= 99% exact", () => {
-    const total = rows.filter((r) => r.set === "sentences").length;
-    const bad = misses("sentences");
-    for (const r of bad) console.log("mismatch", JSON.stringify(r.text), r.tokenize, tokenize(r.text));
-    expect(total).toBeGreaterThan(0);
-    expect(1 - bad.length / total).toBeGreaterThanOrEqual(0.99);
   });
 });
 
